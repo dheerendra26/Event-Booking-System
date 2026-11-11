@@ -6,7 +6,7 @@ export default function Footer() {
           href="/"
           className="inline-block text-lg font-bold tracking-tight text-white transition-colors duration-300 hover:text-blue-400"
         >
-          Event Booking System<span className="text-blue-500">.</span>
+          Fiesta<span className="text-blue-500">.</span>
         </a>
 
         <p className="mt-3 text-sm leading-6 text-gray-400">

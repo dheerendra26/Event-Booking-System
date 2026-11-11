@@ -1,6 +1,6 @@
-# 🎟️ Event Booking System
+# 🎟️ Fiesta - Event Booking System
 
-**Event Booking System** is a full-stack web application that allows users to browse, book, and manage event reservations. Built using the **MERN stack** with **MySQL** as the database, the platform provides secure login functionality and real-time seat availability.
+**Fiesta** is a full-stack web application that allows users to browse, book, and manage event reservations. Built using the **MERN stack** with **MySQL** as the database, the platform provides secure login functionality and real-time seat availability.
 
 ### 🔐 Hero Page
 
