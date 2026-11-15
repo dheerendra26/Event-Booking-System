@@ -2,15 +2,9 @@
 
 **Fiesta** is a full-stack web application that allows users to browse, book, and manage event reservations. Built using the **MERN stack** with **MySQL** as the database, the platform provides secure login functionality and real-time seat availability.
 
-### 🔐 Hero Page
+## 🔐 Hero Page
 
 ![Hero Page](./website-demo/Hero-Page.jpeg)
-
----
-
-## 🖥️ Live Demo
-
-👉 **[Click Here to Explore the App](https://event-bookin.netlify.app/)** 
 
 Login as admin to use it at full potential - 
 ```bash
@@ -18,7 +12,6 @@ username : admin1@gmail.com
 password : 1234
 ```
 
----
 
 ## 🚀 Features
 
@@ -46,8 +39,6 @@ password : 1234
 - Access only their own events, ensuring data isolation  
 
 
----
-
 ## 🛠️ Tech Stack
 
 - **Frontend**: React.js, HTML, CSS, JavaScript  
@@ -59,7 +50,7 @@ password : 1234
 - **Frontend**: Netlify  
 - **Backend**: Render
 
----
+
 # 📍 How It Works
 
 ## 👤 User Capabilities
@@ -73,8 +64,6 @@ password : 1234
 - ❌ Cancel their booking  
 - 💬 Submit reviews and comments — *only allowed if the user attended the event and the event has ended*  
 
----
-
 ## 🛠️ Admin Capabilities
 
 - 👤 Create new admin users  
@@ -84,7 +73,6 @@ password : 1234
 - 📝 View all events  
 - ✏️ Edit or update existing event details  
 
----
 
 ## 🔁 Booking Flow
 
@@ -102,7 +90,6 @@ password : 1234
    - Submit a **review**
    - Write **comments**
 
----
 
 ## 📦 Installation
 
