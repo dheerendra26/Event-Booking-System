@@ -4,7 +4,7 @@
 
 ## 🔐 Hero Page
 
-![Hero Page](./website-demo/Hero-Page.jpeg)
+![Hero Page](./website-demo/Hero-Page.png)
 
 Login as admin to use it at full potential - 
 ```bash
