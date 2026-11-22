@@ -7,14 +7,18 @@ import { warmUpBackend } from "./utils/coldStarts";
 
 function App() {
   React.useEffect(() => {
-    warmUpBackend(); 
+    warmUpBackend();
   }, []);
 
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Navbar />
-        <AppRoutes />
+        <div className="flex min-h-screen flex-col">
+          <Navbar />
+          <main className="flex flex-1 flex-col">
+            <AppRoutes />
+          </main>
+        </div>
       </BrowserRouter>
     </AuthProvider>
   );

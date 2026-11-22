@@ -16,6 +16,7 @@ import AllBookingsList from "../pages/admin/AllBookingsList";
 import EditEvent from "../pages/admin/EditEvent";
 import AllEventsList from "../pages/admin/AllEventsList";
 import EventSummary from "../pages/admin/EventSummary";
+import NotFound from "../pages/NotFound";
 
 const AppRoutes = () => {
   return (
@@ -60,6 +61,8 @@ const AppRoutes = () => {
           <Route index element={<AllBookingsList />} />
         </Route>
       </Route>
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

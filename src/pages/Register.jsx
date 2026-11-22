@@ -1,16 +1,16 @@
+
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { register } from "../api/eventAPI";
 import { GoogleLogin } from "@react-oauth/google";
 import axios from "axios";
+import BackendWakeUpLoader from "../components/BackendWakeUpLoader";
 
 const Register = () => {
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [showLoader, setShowLoader] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(90);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -19,7 +19,6 @@ const Register = () => {
   const handleRegister = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => setShowLoader(true), 3000);
 
     try {
       await register(form);
@@ -29,17 +28,21 @@ const Register = () => {
       alert("Registration failed or backend still starting...");
     } finally {
       setLoading(false);
-      setShowLoader(false);
     }
   };
 
   useEffect(() => {
-    if (!showLoader) return;
-    const interval = setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [showLoader]);
+    if (!loading) {
+      setShowLoader(false);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      setShowLoader(true);
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, [loading]);
 
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
@@ -61,45 +64,7 @@ const Register = () => {
   };
 
   if (showLoader) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen space-y-6">
-        <div className="relative w-24 h-24">
-          {[0, 1, 2].map((i) => (
-            <motion.span
-              key={i}
-              className="absolute top-0 left-1/2 w-4 h-4 rounded-full"
-              style={{
-                backgroundColor:
-                  i === 0 ? "#3B82F6" : i === 1 ? "#10B981" : "#F59E0B",
-              }}
-              animate={{
-                rotate: 360,
-                x: [0, 36, 0],
-                y: [0, 36, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 2 + i * 0.3,
-                ease: "easeInOut",
-                delay: i * 0.2,
-              }}
-            />
-          ))}
-        </div>
-
-        <motion.p
-          animate={{
-            y: [0, -10, 0],
-            opacity: [0.6, 1, 0.6],
-          }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="text-lg font-medium text-gray-700"
-        >
-          ⚙️ Backend waking up... please wait{" "}
-          <span className="font-semibold text-blue-600">{secondsLeft}s</span>
-        </motion.p>
-      </div>
-    );
+    return <BackendWakeUpLoader />;
   }
 
   return (
@@ -118,6 +83,7 @@ const Register = () => {
         className="w-full border p-2 rounded"
         required
       />
+
       <input
         name="email"
         type="email"
@@ -127,6 +93,7 @@ const Register = () => {
         className="w-full border p-2 rounded"
         required
       />
+
       <input
         name="password"
         type="password"
@@ -143,12 +110,14 @@ const Register = () => {
       >
         {loading ? "Please wait..." : "Register"}
       </button>
+
       <div className="flex justify-center mt-4">
         <GoogleLogin
           onSuccess={handleGoogleSuccess}
           onError={() => console.log("Login Failed")}
         />
       </div>
+
       <div className="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
         <div className="flex items-start gap-3">
           <div className="text-xl">ℹ️</div>
@@ -173,8 +142,8 @@ const Register = () => {
             </div>
 
             <p className="text-xs text-blue-700">
-              This is a public demo account intended for testing only. Please do
-              not store personal or sensitive information while using it.
+              This is a public demo account intended for testing only. Please
+              do not store personal or sensitive information while using it.
             </p>
           </div>
         </div>
