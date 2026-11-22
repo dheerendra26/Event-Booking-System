@@ -3,7 +3,6 @@ import Hero from "../components/Hero";
 import PopularEvents from "../components/PopularEvents";
 import HowItWorks from "../components/HowItWorks";
 import CTA from "../components/CTA";
-import Footer from "../components/Footer";
 
 export default function Home() {
   return (
@@ -13,7 +12,6 @@ export default function Home() {
       <PopularEvents />
       <HowItWorks />
       <CTA />
-      <Footer />
     </div>
   );
 }

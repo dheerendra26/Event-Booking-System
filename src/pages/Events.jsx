@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { fetchEvents } from "../api/eventAPI";
 import EventCard from "../components/EventCard";
 import Loader from "../components/Loader";
-import Footer from "../components/Footer";
 import { DEBOUNCE_DELAY, EVENTS_PER_PAGE } from "../utils/constants";
 
 const initialFilters = {
@@ -473,8 +472,6 @@ const Events = () => {
           )}
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 };

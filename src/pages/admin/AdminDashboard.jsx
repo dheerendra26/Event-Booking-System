@@ -1,5 +1,4 @@
 import { NavLink, Outlet } from "react-router-dom";
-import Footer from "../../components/Footer";
 
 const AdminDashboard = () => {
   return (
@@ -61,7 +60,6 @@ const AdminDashboard = () => {
           <Outlet />
         </main>
       </div>
-      <Footer />
     </>
   );
 };

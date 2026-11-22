@@ -4,6 +4,7 @@ import AppRoutes from "./routes/AppRoutes";
 import Navbar from "./components/Navbar";
 import AuthProvider from "./context/AuthContext";
 import { warmUpBackend } from "./utils/coldStarts";
+import Footer from "./components/Footer";
 
 function App() {
   React.useEffect(() => {
@@ -18,6 +19,7 @@ function App() {
           <main className="flex flex-1 flex-col">
             <AppRoutes />
           </main>
+          <Footer />
         </div>
       </BrowserRouter>
     </AuthProvider>

@@ -12,7 +12,6 @@ import API, {
   deleteEvent,
 } from "../api/eventAPI";
 import Loader from "../components/Loader";
-import Footer from "../components/Footer";
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -348,7 +347,6 @@ const EventDetails = () => {
           </div>
         )}
       </div>
-      <Footer />
     </>
   );
 };
