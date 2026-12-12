@@ -6,6 +6,10 @@
 
 ![Hero Page](./website-demo/Hero-Page.png)
 
+## 🚀 Live Demo
+
+[View Live Demo](https://fiesta-booking.netlify.app)
+
 Login as admin to use it at full potential - 
 ```bash
 username : admin1@gmail.com
