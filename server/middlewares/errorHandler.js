@@ -1,6 +1,18 @@
 const errorHandler = (err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({ message: "Something went wrong", error: err.message });
+  console.error("API Error:", err);
+
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const statusCode = err.statusCode || 500;
+
+  return res.status(statusCode).json({
+    message:
+      statusCode >= 500
+        ? "Internal server error"
+        : err.message || "Request failed",
+  });
 };
 
 module.exports = errorHandler;

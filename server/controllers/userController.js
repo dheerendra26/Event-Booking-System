@@ -7,7 +7,8 @@ const { OAuth2Client } = require("google-auth-library");
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const registerUser = (req, res) => {
-  const { name, email, password, role = "user" } = req.body;
+  const { name, email, password } = req.body;
+  const role = "user";
   if (!name || !email || !password) {
     return res.status(400).json({ message: "All fields are required" });
   }

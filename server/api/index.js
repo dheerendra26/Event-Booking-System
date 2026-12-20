@@ -16,11 +16,9 @@ const app = express();
 app.use(
   cors({
     origin: allowedOrigins,
-  })
+  }),
 );
 
-
-app.use(errorHandler);
 app.use(express.json());
 
 // Waking-up the backend
@@ -33,6 +31,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/reviews", reviewRoutes);
+
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {

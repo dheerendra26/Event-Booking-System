@@ -3,26 +3,25 @@ const db = require("../config/dbConnection");
 
 const createEvent = (req, res) => {
   const {
-    title,
-    description,
-    date,
-    location,
-    capacity,
-    banner_image_url,
-    thumbnail_url,
-    start_time,
-    end_time,
-    category,
-    organizer_name,
-    organizer_email,
-    venue_details,
-    is_online,
-    meeting_link,
-    price,
-    tags,
-    status,
-    created_by,
-  } = req.body;
+  title,
+  description,
+  date,
+  location,
+  capacity,
+  banner_image_url,
+  thumbnail_url,
+  start_time,
+  end_time,
+  category,
+  organizer_name,
+  organizer_email,
+  venue_details,
+  is_online,
+  meeting_link,
+  price,
+  tags,
+  status,
+} = req.body;
 
   if (
     !title ||
@@ -55,7 +54,7 @@ const createEvent = (req, res) => {
       price,
       tags,
       status,
-      created_by,
+      created_by: req.user.id,
     },
     (err, result) => {
       console.log(err);
@@ -69,8 +68,7 @@ const createEvent = (req, res) => {
 };
 
 const getEvents = (req, res) => {
-  const { userId, role, location, category, priceRange, search, date } =
-    req.query;
+  const { location, category, priceRange, search, date } = req.query;
 
   const filters = {
     location: typeof location === "string" ? location.trim() : "",
@@ -84,12 +82,12 @@ const getEvents = (req, res) => {
   const offset = (page - 1) * limit;
 
   eventModel.getAllEvents(
-    userId,
-    role,
-    limit,
-    offset,
-    filters,
-    (err, result) => {
+  null,
+  "user",
+  limit,
+  offset,
+  filters,
+  (err, result) => {
       if (err) {
         console.error(err);
         return res.status(500).json({ error: "Failed to fetch events" });

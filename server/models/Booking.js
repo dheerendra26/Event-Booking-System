@@ -1,17 +1,73 @@
 const db = require("../config/dbConnection");
+
 const createBooking = (
   { user_id, event_id, number_of_people = 1 },
   callback,
 ) => {
-  const query =
-    "INSERT INTO bookings (user_id, event_id, number_of_people) VALUES (?, ?, ?)";
-  db.query(query, [user_id, event_id, number_of_people], (err, result) => {
-    if (err) {
-      console.error("Error inserting booking:", err.message);
-      console.error("Full error object:", err);
-      return callback(err, null);
+  db.getConnection((connectionError, connection) => {
+    if (connectionError) {
+      return callback(connectionError, null);
     }
-    callback(null, result);
+
+    connection.beginTransaction((transactionError) => {
+      if (transactionError) {
+        connection.release();
+        return callback(transactionError, null);
+      }
+
+      const rollback = (err) => {
+        connection.rollback(() => {
+          connection.release();
+          callback(err, null);
+        });
+      };
+
+      connection.query(
+        "SELECT capacity FROM events WHERE id = ? FOR UPDATE",
+        [event_id],
+        (eventError, events) => {
+          if (eventError) return rollback(eventError);
+
+          if (events.length === 0) {
+            return rollback(new Error("EVENT_NOT_FOUND"));
+          }
+
+          const capacity = Number(events[0].capacity);
+
+          connection.query(
+            `SELECT COALESCE(SUM(number_of_people), 0) AS total_booked
+             FROM bookings WHERE event_id = ?`,
+            [event_id],
+            (bookingError, results) => {
+              if (bookingError) return rollback(bookingError);
+
+              const totalBooked = Number(results[0].total_booked);
+
+              if (totalBooked + number_of_people > capacity) {
+                return rollback(new Error("INSUFFICIENT_CAPACITY"));
+              }
+
+              connection.query(
+                `INSERT INTO bookings
+                 (user_id, event_id, number_of_people)
+                 VALUES (?, ?, ?)`,
+                [user_id, event_id, number_of_people],
+                (insertError, result) => {
+                  if (insertError) return rollback(insertError);
+
+                  connection.commit((commitError) => {
+                    if (commitError) return rollback(commitError);
+
+                    connection.release();
+                    callback(null, result);
+                  });
+                },
+              );
+            },
+          );
+        },
+      );
+    });
   });
 };
 

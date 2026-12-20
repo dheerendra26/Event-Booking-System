@@ -1,7 +1,13 @@
 const jwt = require("jsonwebtoken");
 
 const generateToken = (payload) => {
-  return jwt.sign(payload, process.env.JWT_SECRET || "secret", {
+  const secret = process.env.JWT_SECRET;
+
+  if (!secret) {
+    throw new Error("JWT_SECRET environment variable is required");
+  }
+
+  return jwt.sign(payload, secret, {
     expiresIn: "1d",
   });
 };
