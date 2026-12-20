@@ -95,37 +95,13 @@ password : 1234
    - Write **comments**
 
 
-## 📦 Installation
+## 📚 Documentation
 
-### 1. Clone the Repository
+- [Project Overview](docs/PROJECT_OVERVIEW.md)
+- [System Architecture](docs/SYSTEM_ARCHITECTURE.md)
+- [Database Schema](docs/DATABASE_SCHEMA.md)
+- [API Documentation](docs/API_DOCUMENTATION.md)
+- [Project Setup](docs/PROJECT_SETUP.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [Environment Variables](docs/ENVIRONMENT_VARIABLES.md)
 
-```bash
-git clone https://github.com/your-username/event-booking-system.git
-cd event-booking-system
-npm install
-npm start
-
-<!-- 2. Set Up the Backend -->
-
-<!-- Navigate to the backend folder: -->
-cd server
-
-<!-- Install dependencies: -->
-npm install
-
-<!-- Create a .env file with the following: -->
-PORT=4000
-JWT_SECRET=YOUR_JWT_SECRET
-DB_HOST=YOUR_HOSTNAME
-DB_PORT=YOUR_DATABASE_PORT
-DB_USER=YOUR_DATABASE_USER
-DB_PASSWORD=YOUR_DATABASE_PASSWORD
-DB_NAME=YOUR_DATABASE_NAME
-
-<!-- import the event_booking_schema into your database -->
-mysql -u root -p YOUR_DATABASE_NAME < event_booking_schema.sql
-
-<!-- Start the backend server: -->
-npm start
-
-```
