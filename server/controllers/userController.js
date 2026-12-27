@@ -29,6 +29,41 @@ const registerUser = (req, res) => {
   });
 };
 
+const createUserByAdmin = (req, res) => {
+  const { name, email, password, role } = req.body;
+
+  if (!name || !email || !password || !role) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  if (!["user", "admin"].includes(role)) {
+    return res.status(400).json({ message: "Invalid user role" });
+  }
+
+  userModel.findUserByEmail(email, (err, result) => {
+    if (err) return res.status(500).json({ message: "Unable to check user" });
+
+    if (result.length > 0) {
+      return res.status(409).json({ message: "User already exists" });
+    }
+
+    const hashedPassword = bcrypt.hashSync(password, 10);
+
+    userModel.createUser(
+      { name, email, password: hashedPassword, role },
+      (err) => {
+        if (err) {
+          return res.status(500).json({ message: "Unable to create user" });
+        }
+
+        return res.status(201).json({
+          message: "User created successfully",
+        });
+      },
+    );
+  });
+};
+
 const loginUser = (req, res) => {
   const { email, password } = req.body;
 
@@ -139,6 +174,7 @@ const googleLogin = async (req, res) => {
 
 module.exports = {
   registerUser,
+  createUserByAdmin,
   loginUser,
   googleLogin,
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "../pages/Home";
 import MyBookings from "../pages/MyBookings";
 import CreateEvent from "../pages/admin/CreateEvent";
@@ -58,7 +58,7 @@ const AppRoutes = () => {
           <Route path="all-events" element={<AllEventsList />} />
           <Route path="edit-event/:id" element={<EditEvent />} />
           <Route path="event-summary/:id" element={<EventSummary />} />
-          <Route index element={<AllBookingsList />} />
+          <Route index element={<Navigate to="all-bookings" replace />} />
         </Route>
       </Route>
 
