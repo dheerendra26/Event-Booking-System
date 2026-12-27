@@ -1,7 +1,5 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import API from "../../api/eventAPI";
-import { AuthContext } from "../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 
 const initialFormData = {
   name: "",
@@ -11,16 +9,8 @@ const initialFormData = {
 };
 
 const CreateUser = () => {
-  const { user } = useContext(AuthContext);
-  const navigate = useNavigate();
-
   const [formData, setFormData] = useState(initialFormData);
   const [message, setMessage] = useState("");
-
-  if (user?.role !== "admin") {
-    navigate("/unauthorized");
-    return null;
-  }
 
   const handleChange = (e) => {
     setFormData((prev) => ({
