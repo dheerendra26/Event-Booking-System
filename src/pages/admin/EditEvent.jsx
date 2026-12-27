@@ -122,10 +122,8 @@ const EditEvent = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!validateStep()) return;
+  const handleSubmit = async () => {
+    if (currentStep !== 3 || isSubmitting) return;
 
     try {
       setIsSubmitting(true);
@@ -232,10 +230,7 @@ const EditEvent = () => {
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="p-4 sm:p-6 bg-white rounded-xl shadow"
-        >
+        <div className="p-4 sm:p-6 bg-white rounded-xl shadow">
           {currentStep === 1 && (
             <div className="space-y-5">
               <div>
@@ -528,7 +523,8 @@ const EditEvent = () => {
                 </button>
               ) : (
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={handleSubmit}
                   disabled={isSubmitting}
                   className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
@@ -537,7 +533,7 @@ const EditEvent = () => {
               )}
             </div>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );
