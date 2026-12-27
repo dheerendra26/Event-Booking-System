@@ -10,7 +10,16 @@ const publishReview = (req, res) => {
     });
   }
 
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+  const normalizedRating =
+    typeof rating === "string" && rating.trim() !== ""
+      ? Number(rating)
+      : rating;
+
+  if (
+    !Number.isInteger(normalizedRating) ||
+    normalizedRating < 1 ||
+    normalizedRating > 5
+  ) {
     return res.status(400).json({
       message: "Rating must be an integer between 1 and 5",
     });
@@ -48,25 +57,29 @@ const publishReview = (req, res) => {
         VALUES (?, ?, ?, ?)
       `;
 
-      db.query(query, [user_id, event_id, rating, comment || null], (err) => {
-        if (err) {
-          if (err.code === "ER_DUP_ENTRY") {
-            return res.status(409).json({
-              message: "You have already reviewed this event",
+      db.query(
+        query,
+        [user_id, event_id, normalizedRating, comment || null],
+        (err) => {
+          if (err) {
+            if (err.code === "ER_DUP_ENTRY") {
+              return res.status(409).json({
+                message: "You have already reviewed this event",
+              });
+            }
+
+            console.error("Review submission failed:", err);
+
+            return res.status(500).json({
+              message: "Unable to submit review",
             });
           }
 
-          console.error("Review submission failed:", err);
-
-          return res.status(500).json({
-            message: "Unable to submit review",
+          return res.status(201).json({
+            message: "Review submitted successfully",
           });
-        }
-
-        return res.status(201).json({
-          message: "Review submitted successfully",
-        });
-      });
+        },
+      );
     },
   );
 };

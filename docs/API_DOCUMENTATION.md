@@ -34,27 +34,27 @@ The exact response shape varies by endpoint. Error responses commonly use a `mes
 
 ## 2. Endpoint summary
 
-| Method | Endpoint | Authentication in route | Purpose |
-|---|---|---|---|
-| `GET` | `/wake-up` | Public | Backend warm-up / health-style response |
-| `POST` | `/users/register` | Public | Register with email/password |
-| `POST` | `/users/login` | Public | Authenticate with email/password |
-| `POST` | `/users/google` | Public | Verify Google ID token and sign in/register |
-| `GET` | `/admin/dashboard` | JWT + admin | Admin access check |
-| `GET` | `/events` | Public | List/filter events |
-| `GET` | `/events/:id` | Public | Get one event |
-| `POST` | `/events` | JWT + admin | Create event |
-| `PUT` | `/events/:id` | No route middleware observed | Update event |
-| `GET` | `/events/:id/attendees-count` | JWT + admin | Sum attendee quantity |
-| `DELETE` | `/events/delete-event/:id` | No route middleware observed | Delete event and its bookings |
-| `POST` | `/bookings` | JWT | Create booking |
-| `GET` | `/bookings/me` | JWT | Current user's bookings |
-| `GET` | `/bookings/admin` | JWT + admin | Bookings for events created by supplied user ID |
-| `GET` | `/bookings/check-booking/:userId/:eventId` | Public | Check whether a user has a booking |
-| `DELETE` | `/bookings/cancel-booking/:userId/:eventId` | No route middleware observed | Delete matching booking rows |
-| `GET` | `/bookings/available-seats/:eventId` | Public | Calculate remaining seats |
-| `POST` | `/reviews/publishreview` | JWT | Create review |
-| `GET` | `/reviews/:eventId` | JWT | List reviews for an event |
+| Method   | Endpoint                                    | Authentication in route      | Purpose                                         |
+| -------- | ------------------------------------------- | ---------------------------- | ----------------------------------------------- |
+| `GET`    | `/wake-up`                                  | Public                       | Backend warm-up / health-style response         |
+| `POST`   | `/users/register`                           | Public                       | Register with email/password                    |
+| `POST`   | `/users/login`                              | Public                       | Authenticate with email/password                |
+| `POST`   | `/users/google`                             | Public                       | Verify Google ID token and sign in/register     |
+| `GET`    | `/admin/dashboard`                          | JWT + admin                  | Admin access check                              |
+| `GET`    | `/events`                                   | Public                       | List/filter events                              |
+| `GET`    | `/events/:id`                               | Public                       | Get one event                                   |
+| `POST`   | `/events`                                   | JWT + admin                  | Create event                                    |
+| `PUT`    | `/events/:id`                               | No route middleware observed | Update event                                    |
+| `GET`    | `/events/:id/attendees-count`               | JWT + admin                  | Sum attendee quantity                           |
+| `DELETE` | `/events/delete-event/:id`                  | No route middleware observed | Delete event and its bookings                   |
+| `POST`   | `/bookings`                                 | JWT                          | Create booking                                  |
+| `GET`    | `/bookings/me`                              | JWT                          | Current user's bookings                         |
+| `GET`    | `/bookings/admin`                           | JWT + admin                  | Bookings for events created by supplied user ID |
+| `GET`    | `/bookings/check-booking/:userId/:eventId`  | Public                       | Check whether a user has a booking              |
+| `DELETE` | `/bookings/cancel-booking/:userId/:eventId` | No route middleware observed | Delete matching booking rows                    |
+| `GET`    | `/bookings/available-seats/:eventId`        | Public                       | Calculate remaining seats                       |
+| `POST`   | `/reviews/publish-review`                   | JWT                          | Create review                                   |
+| `GET`    | `/reviews/:eventId`                         | JWT                          | List reviews for an event                       |
 
 **Security warning:** Several mutating or user-specific routes are not protected in the route definitions. This table reports the current source behavior; it does not imply those routes are safe for production. See the security observations at the end.
 
@@ -86,6 +86,7 @@ Success (`201`):
 ```
 
 Other observed outcomes:
+
 - `400` when required fields are missing.
 - `400` when the email already exists.
 - `500` on database errors.
@@ -145,19 +146,20 @@ Success returns a Fiesta JWT and user object. Invalid Google tokens return `401`
 
 Optional query parameters:
 
-| Parameter | Meaning |
-|---|---|
-| `userId` | User identifier passed to the event model |
-| `role` | Role passed to the event model; affects filtering and sort direction |
-| `page` | Page number; minimum 1, default 1 |
-| `limit` | Page size; default 9, minimum 1, maximum 50 |
-| `location` | Partial location match |
-| `category` | Exact category match |
-| `priceRange` | `free`, `low`, or `high` |
-| `search` | Search terms matched against event title |
-| `date` | Exact date filter |
+| Parameter    | Meaning                                                              |
+| ------------ | -------------------------------------------------------------------- |
+| `userId`     | User identifier passed to the event model                            |
+| `role`       | Role passed to the event model; affects filtering and sort direction |
+| `page`       | Page number; minimum 1, default 1                                    |
+| `limit`      | Page size; default 9, minimum 1, maximum 50                          |
+| `location`   | Partial location match                                               |
+| `category`   | Exact category match                                                 |
+| `priceRange` | `free`, `low`, or `high`                                             |
+| `search`     | Search terms matched against event title                             |
+| `date`       | Exact date filter                                                    |
 
 Price filters:
+
 - `free`: `price = 0`
 - `low`: `price > 0 AND price <= 500`
 - `high`: `price > 500`
@@ -317,6 +319,7 @@ The user ID is taken from the JWT.
 Authentication: JWT and administrator role.
 
 Query parameters:
+
 - `userId` (required by controller)
 - `page` (default 1)
 - `limit` (default 10; max 100)
@@ -391,7 +394,7 @@ Returns `404` if the event does not exist.
 
 ### Publish review
 
-`POST /reviews/publishreview`
+`POST /reviews/publish-review`
 
 Authentication: JWT.
 

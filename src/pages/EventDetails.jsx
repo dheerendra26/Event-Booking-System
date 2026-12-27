@@ -90,7 +90,7 @@ const EventDetails = () => {
   };
   const handleSubmitReview = async () => {
     try {
-      await API.post("/reviews/publishreview", {
+      await API.post("/reviews/publish-review", {
         event_id: event.id,
         rating,
         comment: reviewText,
@@ -302,7 +302,7 @@ const EventDetails = () => {
               <label>Rating:</label>
               <select
                 value={rating}
-                onChange={(e) => setRating(e.target.value)}
+                onChange={(e) => setRating(Number(e.target.value))}
               >
                 {[1, 2, 3, 4, 5].map((r) => (
                   <option key={r} value={r}>
