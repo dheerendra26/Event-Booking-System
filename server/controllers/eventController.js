@@ -3,25 +3,25 @@ const db = require("../config/dbConnection");
 
 const createEvent = (req, res) => {
   const {
-  title,
-  description,
-  date,
-  location,
-  capacity,
-  banner_image_url,
-  thumbnail_url,
-  start_time,
-  end_time,
-  category,
-  organizer_name,
-  organizer_email,
-  venue_details,
-  is_online,
-  meeting_link,
-  price,
-  tags,
-  status,
-} = req.body;
+    title,
+    description,
+    date,
+    location,
+    capacity,
+    banner_image_url,
+    thumbnail_url,
+    start_time,
+    end_time,
+    category,
+    organizer_name,
+    organizer_email,
+    venue_details,
+    is_online,
+    meeting_link,
+    price,
+    tags,
+    status,
+  } = req.body;
 
   if (
     !title ||
@@ -82,12 +82,12 @@ const getEvents = (req, res) => {
   const offset = (page - 1) * limit;
 
   eventModel.getAllEvents(
-  null,
-  "user",
-  limit,
-  offset,
-  filters,
-  (err, result) => {
+    null,
+    "user",
+    limit,
+    offset,
+    filters,
+    (err, result) => {
       if (err) {
         console.error(err);
         return res.status(500).json({ error: "Failed to fetch events" });
@@ -110,6 +110,15 @@ const getEvent = (req, res) => {
 const updateEvent = (req, res) => {
   const { id } = req.params;
   const data = req.body;
+
+  if ("start_time" in data) {
+    data.start_time = data.start_time || null;
+  }
+
+  if ("end_time" in data) {
+    data.end_time = data.end_time || null;
+  }
+
   if ("date" in data) {
     data.date = new Date(data.date).toISOString().slice(0, 10);
   }
