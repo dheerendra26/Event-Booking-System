@@ -126,7 +126,7 @@ const EventDetails = () => {
           <img
             src={event.banner_image_url || defaultImage}
             alt={event.title}
-            className="w-full h-72 object-cover rounded-xl mb-6"
+            className="block w-full h-72 object-cover"
             onError={(e) => {
               e.target.onerror = null;
               e.target.src = defaultImage;
@@ -201,7 +201,10 @@ const EventDetails = () => {
                 key={tag}
                 className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-sm"
               >
-                #{tag.trim()}
+                {tag
+                  .trim()
+                  .replace(/^#/, "")
+                  .replace(/\b\w/g, (char) => char.toUpperCase())}
               </span>
             ))}
           </div>
